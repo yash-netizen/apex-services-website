@@ -31,16 +31,16 @@ const SERVICE_ICONS = [
 ];
 
 const services = [
-  { iconIdx: 0, label: 'Marketing & Promotional Prints', desc: 'Brochures, magazines, leaflets, flyers, posters', color: '#FFF3E8' },
-  { iconIdx: 1, label: 'Menu Designing & Making', desc: 'Restaurant menus, cafe boards, digital menus', color: '#E8F4FF' },
-  { iconIdx: 2, label: 'Branding & Business Essentials', desc: 'Business cards, letterheads, stationery sets', color: '#F0FFF4' },
-  { iconIdx: 3, label: 'Custom Merchandising', desc: 'Mugs, t-shirts, bottles, coasters, key rings', color: '#FFF0F3' },
-  { iconIdx: 4, label: 'Labels & Packaging', desc: 'Stickers, product labels, vinyl printing', color: '#FFF8E8' },
-  { iconIdx: 5, label: 'Display & Outdoor Advertising', desc: 'Flex printing, signage, roll-up standees', color: '#F3F0FF' },
-  { iconIdx: 6, label: 'Packaging Solutions', desc: 'Paper bags, product packaging, printed boxes', color: '#E8FFF9' },
-  { iconIdx: 7, label: 'Event & Exhibition Printing', desc: 'Backdrops, stall branding, conference materials', color: '#FFF3E8' },
-  { iconIdx: 8, label: 'Advanced Printing Options', desc: 'UV, laser cutting, foil stamping, embossing', color: '#F0F8FF' },
-  { iconIdx: 9, label: 'LED Boards', desc: 'Illuminated LED signage and display boards', color: '#FFFDE8' },
+  { iconIdx: 0, label: 'Marketing & Promotional Prints', desc: 'Brochures, magazines, leaflets, flyers, posters', color: '#FFF3E8', img: '/images/svc-marketing-prints.png' },
+  { iconIdx: 1, label: 'Menu Designing & Making', desc: 'Restaurant menus, cafe boards, digital menus', color: '#E8F4FF', img: '/images/svc-menu-design.png' },
+  { iconIdx: 2, label: 'Branding & Business Essentials', desc: 'Business cards, letterheads, stationery sets', color: '#F0FFF4', img: '/images/svc-branding.png' },
+  { iconIdx: 3, label: 'Custom Merchandising', desc: 'Mugs, t-shirts, bottles, coasters, key rings', color: '#FFF0F3', img: '/images/svc-merch.png' },
+  { iconIdx: 4, label: 'Labels & Packaging', desc: 'Stickers, product labels, vinyl printing', color: '#FFF8E8', img: '/images/svc-labels.png' },
+  { iconIdx: 5, label: 'Display & Outdoor Advertising', desc: 'Flex printing, signage, roll-up standees', color: '#F3F0FF', img: '/images/svc-outdoor.png' },
+  { iconIdx: 6, label: 'Packaging Solutions', desc: 'Paper bags, product packaging, printed boxes', color: '#E8FFF9', img: '/images/svc-packaging.png' },
+  { iconIdx: 7, label: 'Event & Exhibition Printing', desc: 'Backdrops, stall branding, conference materials', color: '#FFF3E8', img: '/images/svc-events.png' },
+  { iconIdx: 8, label: 'Advanced Printing Options', desc: 'UV, laser cutting, foil stamping, embossing', color: '#F0F8FF', img: '/images/svc-advanced.png' },
+  { iconIdx: 9, label: 'LED Boards', desc: 'Illuminated LED signage and display boards', color: '#FFFDE8', img: '/images/svc-led.png' },
 ];
 
 const WHY_ICONS = [
@@ -227,8 +227,32 @@ export default function HomePage() {
               <motion.div key={i} variants={fadeUp} custom={i * 0.05} style={{ display: 'flex' }}>
                 <Link href="/services" style={{ display: 'flex', width: '100%' }}>
                   <div className="service-card" style={{ width: '100%' }}>
-                    <div className="service-card-img-placeholder" style={{ background: s.color }}>
-                      <SvgIcon d={SERVICE_ICONS[s.iconIdx]} size={36} />
+                    {/* Image area */}
+                    <div className="service-card-img-placeholder" style={{ background: s.color, position: 'relative', overflow: 'hidden' }}>
+                      <Image
+                        src={s.img}
+                        alt={s.label}
+                        fill
+                        style={{ objectFit: 'cover', transition: 'transform 0.5s ease' }}
+                        className="service-card-photo"
+                        sizes="(max-width: 768px) 50vw, 20vw"
+                      />
+                      {/* gradient overlay + icon badge */}
+                      <div style={{
+                        position: 'absolute', inset: 0,
+                        background: 'linear-gradient(to top, rgba(26,22,20,0.55) 0%, transparent 55%)',
+                      }} />
+                      <div style={{
+                        position: 'absolute', bottom: 10, left: 10,
+                        background: 'var(--orange)',
+                        borderRadius: 8,
+                        width: 36, height: 36,
+                        display: 'flex', alignItems: 'center', justifyContent: 'center',
+                        color: '#fff',
+                        boxShadow: '0 2px 8px rgba(0,0,0,0.25)',
+                      }}>
+                        <SvgIcon d={SERVICE_ICONS[s.iconIdx]} size={18} />
+                      </div>
                     </div>
                     <div className="service-card-body">
                       <h4>{s.label}</h4>
@@ -343,7 +367,7 @@ export default function HomePage() {
               <Link href="/contact" className="btn" style={{ background: '#fff', color: 'var(--orange)', borderColor: '#fff', fontWeight: 800 }}>
                 Get a Free Quote →
               </Link>
-              <a href="tel:9810901076" className="btn btn-ghost">+91 98109 01076</a>
+              <a href="tel:9810961076" className="btn btn-ghost">+91 98109 61076</a>
             </div>
           </ScrollReveal>
         </div>

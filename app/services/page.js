@@ -1,5 +1,6 @@
 'use client';
 import Link from 'next/link';
+import Image from 'next/image';
 import { motion } from 'framer-motion';
 
 const fadeUp = {
@@ -29,61 +30,61 @@ const SERVICE_ICONS = [
 
 const services = [
   {
-    iconIdx: 0, color: '#FFF3E8', tag: '01',
+    iconIdx: 0, color: '#FFF3E8', tag: '01', img: '/images/svc-marketing-prints.png',
     title: 'Marketing & Promotional Prints',
     desc: 'High-impact printed materials to help your business communicate clearly and convert customers.',
     items: ['Brochures', 'Magazines', 'Leaflets', 'Flyers', 'Pamphlets', 'Posters'],
   },
   {
-    iconIdx: 1, color: '#E8F4FF', tag: '02',
+    iconIdx: 1, color: '#E8F4FF', tag: '02', img: '/images/svc-menu-design.png',
     title: 'Menu Designing & Making',
     desc: 'Beautiful, durable menus that enhance your dining experience and reinforce your restaurant brand.',
     items: ['Restaurant Menus', 'Café Board Menus', 'Laminated Menus', 'Spiral-Bound Menus', 'Digital Menus', 'Table Tent Cards'],
   },
   {
-    iconIdx: 2, color: '#F0FFF4', tag: '03',
+    iconIdx: 2, color: '#F0FFF4', tag: '03', img: '/images/svc-branding.png',
     title: 'Branding & Business Essentials',
     desc: 'First impressions matter. Build a cohesive brand identity with premium printed essentials.',
     items: ['Business Cards', 'Envelopes', 'Letterheads', 'Notepads', 'Folders', 'Complete Stationery Sets'],
   },
   {
-    iconIdx: 3, color: '#FFF0F3', tag: '04',
+    iconIdx: 3, color: '#FFF0F3', tag: '04', img: '/images/svc-merch.png',
     title: 'Custom Merchandising',
     desc: 'Branded gifts and giveaways that keep your brand top-of-mind long after the event.',
     items: ['Custom Mugs', 'Printed T-Shirts', 'Branded Bottles', 'Coasters', 'Key Rings', 'Corporate Gift Sets'],
   },
   {
-    iconIdx: 4, color: '#FFF8E8', tag: '05',
+    iconIdx: 4, color: '#FFF8E8', tag: '05', img: '/images/svc-labels.png',
     title: 'Labels & Packaging',
     desc: 'Make your products stand out on shelves with eye-catching labels and packaging.',
     items: ['Product Stickers', 'Product Labels', 'Vinyl Printing', 'Die-Cut Stickers', 'Barcode Labels', 'Custom Shape Labels'],
   },
   {
-    iconIdx: 5, color: '#F3F0FF', tag: '06',
+    iconIdx: 5, color: '#F3F0FF', tag: '06', img: '/images/svc-outdoor.png',
     title: 'Display & Outdoor Advertising',
     desc: 'Large-format solutions that grab attention outdoors and at point-of-sale.',
     items: ['Flex Printing', 'One Way Vision', 'Sunpack Boards', 'Sunboard Cutouts', 'Roll-up Standees', 'Danglers & Signage'],
   },
   {
-    iconIdx: 6, color: '#E8FFF9', tag: '07',
+    iconIdx: 6, color: '#E8FFF9', tag: '07', img: '/images/svc-packaging.png',
     title: 'Packaging Solutions',
     desc: 'Premium packaging that protects your product and reinforces your brand identity.',
     items: ['Printed Paper Bags', 'Product Boxes', 'Kraft Packaging', 'Luxury Gift Boxes', 'Eco-Friendly Packaging', 'Custom Inserts'],
   },
   {
-    iconIdx: 7, color: '#FFF3E8', tag: '08',
+    iconIdx: 7, color: '#FFF3E8', tag: '08', img: '/images/svc-events.png',
     title: 'Event & Exhibition Printing',
     desc: 'Make your events unforgettable with large-format, high-quality event print materials.',
     items: ['Event Backdrops', 'Exhibition Stall Branding', 'Wedding/Party Prints', 'Conference Materials', 'Stage Banners', 'Photo Booths'],
   },
   {
-    iconIdx: 8, color: '#F0F8FF', tag: '09',
+    iconIdx: 8, color: '#F0F8FF', tag: '09', img: '/images/svc-advanced.png',
     title: 'Advanced Printing Options',
     desc: 'Premium finishing techniques that add a luxury touch and make your prints truly shine.',
     items: ['UV Printing', 'Laser Cutting & Engraving', 'Embossing', 'Foil Stamping', 'Matte / Gloss Finishes', 'Textured Finishes'],
   },
   {
-    iconIdx: 9, color: '#FFFDE8', tag: '10',
+    iconIdx: 9, color: '#FFFDE8', tag: '10', img: '/images/svc-led.png',
     title: 'LED Boards',
     desc: 'Illuminate your brand 24/7 with vibrant, energy-efficient LED signage that never goes unnoticed.',
     items: ['Backlit LED Boards', 'Neon-Effect Signage', 'Channel Letters', 'Scrolling LED Displays', 'Indoor LED Panels', 'Outdoor LED Hoardings'],
@@ -142,18 +143,32 @@ export default function ServicesPage() {
                 }}
                 whileHover={{ boxShadow: '0 8px 40px rgba(232,114,12,0.12)', y: -2 }}
               >
-                {/* Left colored panel */}
+                {/* Left image panel */}
                 <div style={{
-                  background: s.color,
-                  color: 'var(--orange)',
-                  display: 'flex', alignItems: 'center', justifyContent: 'center',
-                  padding: '40px 28px',
-                  gap: 12,
+                  position: 'relative',
+                  width: 280,
+                  flexShrink: 0,
+                  overflow: 'hidden',
                   borderRight: '1px solid rgba(26,22,20,0.05)',
-                  flexDirection: 'column',
+                  minHeight: 200,
+                  background: s.color,
                 }}>
-                  <SvgIcon d={SERVICE_ICONS[s.iconIdx]} size={40} />
+                  <Image
+                    src={s.img}
+                    alt={s.title}
+                    fill
+                    style={{ objectFit: 'cover', transition: 'transform 0.5s ease' }}
+                    className="svc-panel-photo"
+                    sizes="280px"
+                  />
+                  {/* dark gradient at bottom for badge readability */}
                   <div style={{
+                    position: 'absolute', inset: 0,
+                    background: 'linear-gradient(to top, rgba(26,22,20,0.6) 0%, transparent 50%)',
+                  }} />
+                  {/* tag badge */}
+                  <div style={{
+                    position: 'absolute', bottom: 14, left: 14,
                     background: 'var(--orange)',
                     color: '#fff',
                     fontWeight: 800,

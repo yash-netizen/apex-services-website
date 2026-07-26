@@ -24,19 +24,49 @@ const PORTFOLIO_ICONS = {
 };
 
 const portfolioItems = [
-  { id: 1, cat: 'Print', title: 'Marketing Brochures Set', img: '/images/print-products.png', bg: '#FFF3E8' },
-  { id: 2, cat: 'Signage', title: 'LED & Outdoor Displays', img: '/images/signage-led.png', bg: '#E8F4FF' },
-  { id: 3, cat: 'Merchandise', title: 'Custom Brand Merchandise', img: '/images/merchandise.png', bg: '#FFF0F3' },
-  { id: 4, cat: 'Branding', title: 'Premium Stationery Suite', img: '/images/portfolio-collage.png', bg: '#F0FFF4' },
-  { id: 5, cat: 'Print', title: 'Event Flyers & Posters', img: null, bg: '#FFF8E8', iconKey: 'print' },
-  { id: 6, cat: 'Packaging', title: 'Luxury Packaging Boxes', img: null, bg: '#E8FFF9', iconKey: 'packaging' },
-  { id: 7, cat: 'Signage', title: 'Exhibition Stall Branding', img: null, bg: '#F3F0FF', iconKey: 'display' },
-  { id: 8, cat: 'Events', title: 'Wedding Event Backdrops', img: null, bg: '#FFF3E8', iconKey: 'events' },
-  { id: 9, cat: 'Branding', title: 'Business Card Collection', img: null, bg: '#F0F8FF', iconKey: 'branding' },
-  { id: 10, cat: 'Merchandise', title: 'Corporate Gift Sets', img: null, bg: '#FFFDE8', iconKey: 'merch' },
-  { id: 11, cat: 'Packaging', title: 'Product Label Designs', img: null, bg: '#FFF0F3', iconKey: 'label' },
-  { id: 12, cat: 'Events', title: 'Conference Materials', img: null, bg: '#E8F4FF', iconKey: 'advanced' },
+  // ── PRINT (5) ──────────────────────────────────────────────────────────────
+  { id: 1,  cat: 'Print', title: 'Trifold Corporate Brochure',   img: '/images/port-print-brochure.png',     bg: '#FFF3E8' },
+  { id: 2,  cat: 'Print', title: 'Event Flyers & Posters',       img: '/images/port-print-flyers.png',       bg: '#FFF3E8' },
+  { id: 3,  cat: 'Print', title: 'Premium Magazine Print',       img: '/images/port-print-magazine.png',     bg: '#FFF3E8' },
+  { id: 4,  cat: 'Print', title: 'Marketing Leaflets Set',       img: '/images/svc-marketing-prints.png',   bg: '#FFF3E8' },
+  { id: 5,  cat: 'Print', title: 'Restaurant Menu Printing',     img: '/images/svc-menu-design.png',        bg: '#FFF3E8' },
+
+  // ── BRANDING (5) ───────────────────────────────────────────────────────────
+  { id: 6,  cat: 'Branding', title: 'Full Corporate Stationery Suite', img: '/images/svc-branding.png',     bg: '#F0FFF4' },
+  { id: 7,  cat: 'Branding', title: 'Premium Business Cards',         img: '/images/print-products.png',    bg: '#F0FFF4' },
+  { id: 8,  cat: 'Branding', title: 'Gold Foil Embossed Cards',       img: '/images/svc-advanced.png',      bg: '#F0FFF4' },
+  { id: 9,  cat: 'Branding', title: 'Brand Identity Collage',         img: '/images/portfolio-collage.png', bg: '#F0FFF4' },
+  { id: 10, cat: 'Branding', title: 'Letterhead & Envelope Set',      img: '/images/port-print-brochure.png', bg: '#F0FFF4' },
+
+  // ── SIGNAGE (5) ────────────────────────────────────────────────────────────
+  { id: 11, cat: 'Signage', title: 'LED Channel Letter Board',      img: '/images/svc-led.png',      bg: '#E8F4FF' },
+  { id: 12, cat: 'Signage', title: 'Roll-Up Standee Banners',       img: '/images/svc-outdoor.png',  bg: '#E8F4FF' },
+  { id: 13, cat: 'Signage', title: 'Outdoor Flex Hoardings',        img: '/images/signage-led.png',  bg: '#E8F4FF' },
+  { id: 14, cat: 'Signage', title: 'Illuminated Shop Fascia',       img: '/images/svc-led.png',      bg: '#E8F4FF' },
+  { id: 15, cat: 'Signage', title: 'Exhibition Stall Branding',     img: '/images/svc-events.png',   bg: '#E8F4FF' },
+
+  // ── MERCHANDISE (5) ────────────────────────────────────────────────────────
+  { id: 16, cat: 'Merchandise', title: 'Custom Branded Mugs & Bottles', img: '/images/svc-merch.png',     bg: '#FFF0F3' },
+  { id: 17, cat: 'Merchandise', title: 'Corporate T-Shirt Printing',    img: '/images/merchandise.png',   bg: '#FFF0F3' },
+  { id: 18, cat: 'Merchandise', title: 'Corporate Gift Sets',           img: '/images/svc-merch.png',     bg: '#FFF0F3' },
+  { id: 19, cat: 'Merchandise', title: 'Branded Tote & Apparel',        img: '/images/merchandise.png',   bg: '#FFF0F3' },
+  { id: 20, cat: 'Merchandise', title: 'Event Giveaway Kits',           img: '/images/svc-packaging.png', bg: '#FFF0F3' },
+
+  // ── PACKAGING (5) ──────────────────────────────────────────────────────────
+  { id: 21, cat: 'Packaging', title: 'Luxury Kraft Paper Bags',     img: '/images/svc-packaging.png', bg: '#E8FFF9' },
+  { id: 22, cat: 'Packaging', title: 'Custom Product Labels',       img: '/images/svc-labels.png',    bg: '#E8FFF9' },
+  { id: 23, cat: 'Packaging', title: 'Premium Gift Box Set',        img: '/images/svc-packaging.png', bg: '#E8FFF9' },
+  { id: 24, cat: 'Packaging', title: 'Die-Cut Sticker Collection',  img: '/images/svc-labels.png',    bg: '#E8FFF9' },
+  { id: 25, cat: 'Packaging', title: 'Eco Kraft Mailer Boxes',      img: '/images/svc-packaging.png', bg: '#E8FFF9' },
+
+  // ── EVENTS (5) ─────────────────────────────────────────────────────────────
+  { id: 26, cat: 'Events', title: 'Exhibition Backdrop Print',    img: '/images/svc-events.png',   bg: '#FFF3E8' },
+  { id: 27, cat: 'Events', title: 'Conference Stage Banners',     img: '/images/svc-outdoor.png',  bg: '#FFF3E8' },
+  { id: 28, cat: 'Events', title: 'Wedding Event Backdrops',      img: '/images/svc-events.png',   bg: '#FFF3E8' },
+  { id: 29, cat: 'Events', title: 'Trade Show Stall Branding',    img: '/images/signage-led.png',  bg: '#FFF3E8' },
+  { id: 30, cat: 'Events', title: 'Photo Booth & Standee Setup',  img: '/images/svc-outdoor.png',  bg: '#FFF3E8' },
 ];
+
 
 export default function PortfolioPage() {
   const [active, setActive] = useState('All');
@@ -99,13 +129,7 @@ export default function PortfolioPage() {
                   className="portfolio-item"
                   style={{ background: item.bg }}
                 >
-                  {item.img ? (
-                    <Image src={item.img} alt={item.title} fill style={{ objectFit: 'cover' }} />
-                  ) : (
-                    <div className="portfolio-item-placeholder" style={{ background: item.bg, position: 'absolute', inset: 0, display: 'flex', alignItems: 'center', justifyContent: 'center', color: 'var(--orange)' }}>
-                      <SvgIcon d={PORTFOLIO_ICONS[item.iconKey]} size={48} />
-                    </div>
-                  )}
+                  <Image src={item.img} alt={item.title} fill style={{ objectFit: 'cover' }} sizes="(max-width:768px) 50vw, 33vw" />
                   <div className="portfolio-overlay">
                     <div>
                       <span>{item.cat}</span>

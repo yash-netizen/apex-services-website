@@ -78,7 +78,7 @@ export default function AboutPage() {
                 Apex Services was founded with a simple belief: every business deserves print and advertising materials that truly represent their brand. What started as a small family venture in Gurugram has grown into a trusted name across Haryana and beyond.
               </motion.p>
               <motion.p variants={fadeUp} custom={2} style={{ marginBottom: 20 }}>
-                Led by Ravi Shivam and backed by a passionate team, we bring together creativity, precision, and a personal commitment to every client relationship. We don't just print — we partner with you to build something that lasts.
+                Led by Ravi Mangla and backed by a passionate team, we bring together creativity, precision, and a personal commitment to every client relationship. We don't just print — we partner with you to build something that lasts.
               </motion.p>
               <motion.p variants={fadeUp} custom={3} style={{ marginBottom: 36 }}>
                 From single business cards to full exhibition stall branding, we treat every project — large or small — with the same level of care and craftsmanship that has made us a preferred printing partner for businesses across the region.
@@ -171,7 +171,7 @@ export default function AboutPage() {
             </p>
             <div style={{ display: 'flex', gap: 16, justifyContent: 'center', flexWrap: 'wrap' }}>
               <Link href="/contact" className="btn btn-primary">Get a Quote →</Link>
-              <a href="tel:9810901076" className="btn btn-ghost">Call Us</a>
+              <a href="tel:9810961076" className="btn btn-ghost">Call Us</a>
             </div>
           </motion.div>
         </div>

@@ -70,8 +70,8 @@ export default function Footer() {
             <h5>Contact</h5>
             <p>Based in Gurugram, Haryana</p>
             <p>Pan India Services</p>
-            <p><a href="tel:9810901076">+91 98109 01076</a></p>
-            <p><a href="mailto:ravishivam@gmail.com">ravishivam@gmail.com</a></p>
+            <p><a href="tel:9810961076">+91 98109 61076</a></p>
+            <p><a href="mailto:apexservices.ravi@gmail.com">apexservices.ravi@gmail.com</a></p>
           </div>
         </div>
 
